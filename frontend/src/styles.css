@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#fff;background:#120f2e;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(circle at 12% 0%,#2d2766 0,transparent 32%),#120f2e}
+.panel{border:1px solid #ffffff18;border-radius:18px;background:#1e1a47;padding:20px;box-shadow:0 12px 32px #0002}
+.action{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:10px;background:#ffd166;color:#17152e;padding:10px 14px;font-weight:700;cursor:pointer}
+.pill{border:1px solid #ffd16666;border-radius:999px;padding:5px 10px;color:#ffd166;font-size:12px}
+.leaflet-container{z-index:0;background:#dce8d5}

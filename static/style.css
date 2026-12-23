@@ -1,0 +1,62 @@
+body{margin:0;background:#120f2e;color:#fff;font:15px "Trebuchet MS",sans-serif}
+header{background:linear-gradient(90deg,#c1121f,#f77f00,#c1121f);background-size:200%;animation:slide 8s linear infinite;padding:12px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}
+@keyframes slide{to{background-position:200%}}h1{margin:0}h2{font-size:1.1rem}
+main{display:grid;grid-template-columns:2fr 1fr;gap:14px;padding:14px}
+.map,aside{background:#1e1a47;border-radius:14px;padding:12px}svg{width:100%}
+.road{stroke:#6d64b8;stroke-width:5;stroke-dasharray:10 8;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}
+.city{fill:#ffd166}text{fill:#fff;font-size:15px}
+.bus{cursor:pointer;transition:transform 1s linear}.bus rect{stroke:#fff;stroke-width:2}
+.ok{fill:#06a77d}.mid{fill:#f77f00}.bad{fill:#e5383b}
+.wheel{fill:#fff;animation:bob .4s infinite alternate}@keyframes bob{to{transform:translateY(1.5px)}}
+.ring{fill:none;stroke:#ffd166;stroke-width:3;animation:ping 1.2s infinite}@keyframes ping{from{r:14px}to{r:34px;opacity:0}}
+.card{background:#2d2766;border-radius:10px;padding:10px;margin:8px 0;animation:in .4s}@keyframes in{from{opacity:0;transform:translateX(20px)}}
+button{background:#ffd166;border:0;border-radius:8px;padding:7px 11px;margin:4px 4px 0 0;font:inherit;font-weight:bold;cursor:pointer}
+.list{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.list .card{margin:0;animation:none;cursor:pointer;text-align:left;color:#fff;font-weight:normal}
+.bar{height:8px;background:#120f2e;border-radius:4px}.bar i{display:block;height:100%;background:#ffd166;border-radius:4px}
+ul{padding-left:18px}@media(max-width:800px){main{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ride{grid-column:1/-1;background:#1e1a47;border-radius:14px;padding:12px;min-width:0}
+#scene{position:relative;height:270px;overflow:hidden;border-radius:12px;background:linear-gradient(#5ab8f0,#ffe3a3)}
+#scene>div{position:absolute;left:0;right:0}.sun{width:50px;height:50px;top:20px;margin-left:80%;border-radius:50%;background:#ffd23f}
+.hills{bottom:60px;height:100px;background:radial-gradient(ellipse at bottom,#5b8c5a 69%,#0000 70%) 0/320px 100%;animation:go 14s linear infinite}
+.trees{bottom:60px;height:55px;background:radial-gradient(circle at 50% 35%,#1f6b3a 18px,#0000 19px),linear-gradient(#6b4226,#6b4226) 50% 100%/7px 28px no-repeat;background-size:160px 100%,160px 28px;background-repeat:repeat-x;animation:go2 1.6s linear infinite}
+.road2{bottom:0;height:60px;background:repeating-linear-gradient(90deg,#fff 0 40px,#0000 40px 80px) 0 50%/80px 5px repeat-x #3b3b45;animation:go3 .35s linear infinite}
+@keyframes go{to{background-position:-320px}}@keyframes go2{to{background-position:-160px}}@keyframes go3{to{background-position:-80px 50%}}
+.st{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(440px,96%)}.body{animation:bob .3s infinite alternate}
+#board{fill:#ffb703;font-weight:bold}.side{font-weight:bold;font-size:14px;fill:#fff}
+.wh{animation:spin .6s linear infinite;transform-box:fill-box;transform-origin:center}.wh circle{fill:#222;stroke:#888;stroke-width:6}.wh path{stroke:#ddd;stroke-width:4}
+@keyframes spin{to{transform:rotate(360deg)}}.door{transition:transform .5s}.halt .door{transform:translateX(-34px)}
+.halt *,.broke *{animation-play-state:paused!important}.jam .road2{animation-duration:1.5s}.jam .trees{animation-duration:7s}
+.smoke{display:none;fill:#555}.broke .smoke{display:block;animation:puff 1s infinite!important;animation-play-state:running!important}@keyframes puff{to{transform:translateY(-30px);opacity:0}}
+.rain{top:0;bottom:0;display:none;background:repeating-linear-gradient(105deg,#0000 0 14px,#fffa 14px 16px);z-index:2}.wet .rain{display:block;animation:fall .4s linear infinite}@keyframes fall{to{background-position:-20px 74px}}
+#status{position:absolute;top:10px;left:10px;background:#120f2e;padding:6px 10px;border-radius:8px;z-index:3}
+#line{display:flex;justify-content:space-between;margin:12px 0;border-top:4px solid #6d64b8;font-size:13px}#line span{flex:1;padding-top:6px;opacity:.6}#line .past{opacity:1;color:#ffd166;border-top:4px solid #ffd166;margin-top:-4px}#line span:last-child{flex:0 0 auto}
+.scroll{overflow-x:auto}#seats{display:grid;grid-template-rows:repeat(3,36px) 18px repeat(2,36px);grid-auto-columns:40px;gap:4px;width:max-content;padding:10px;border:4px solid #c4161c;border-radius:14px 36px 36px 14px}
+em{font-size:11px;align-self:center}.seat,.key{background:#e8f5e9;color:#111;margin:0;padding:0;border-radius:8px 8px 3px 3px}.M{background:#64b5f6}.F{background:#f48fb1}.sel{background:#ffd166;outline:3px solid #fff}
+.key{display:inline-block;width:14px;height:14px;margin:0 4px 0 12px}ol{padding-left:18px;margin:6px 0}
+
+[hidden]{display:none!important}nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:8px}nav a.active{background:#c4161c;color:#fff}
+#login,#out{margin-left:auto}input,select{font:inherit;padding:6px;border-radius:8px}
+.page{margin:14px;padding:14px;border-radius:14px;background:#1e1a47;animation:in .4s}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #8886;white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center;margin:4px 0}.row span{width:210px;flex:none;font-size:13px}.row i{height:12px;border-radius:6px;background:linear-gradient(90deg,#f77f00,#c4161c);transition:width .8s}
+#toast{position:fixed;right:16px;bottom:16px;background:#c4161c;color:#fff;padding:12px 16px;border-radius:10px;z-index:20;transform:translateY(200%);visibility:hidden;transition:.4s}#toast.on{transform:none;visibility:visible}
+.light body{background:#f3f4fa;color:#17152e}.light :is(.page,.ride,.map,aside){background:#fff}.light .card{background:#eceaf8}.light .list .card{color:#17152e}.light text{fill:#17152e}.light .side,.light #board{fill:#fff}.light #status{color:#fff}.light #line .past{color:#a50f15}
+
+/* New service panels, map and modern dashboard additions */
+#live-map{height:360px;min-height:260px;border-radius:12px;overflow:hidden;background:#dce8d5;color:#222;z-index:1}
+.live-bus-pin{font-size:22px;text-align:center;line-height:28px;background:#fff;border:2px solid #c4161c;border-radius:50%;box-shadow:0 2px 8px #0004}
+.mini-card{background:#2d2766;border-radius:10px;padding:11px;margin:8px 0;overflow-wrap:anywhere}
+.mini-card small{opacity:.75}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.summary-grid .mini-card b{font-size:24px;color:#ffd166}
+.route-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.route-form label{display:flex;flex-direction:column;gap:4px}
+#assistant-question{min-width:min(420px,100%);max-width:100%}
+#assistant-answer{white-space:pre-wrap;margin-top:12px;padding:12px;border-radius:10px;background:#2d2766;line-height:1.5}
+.page{scroll-margin-top:12px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.light .mini-card,.light #assistant-answer{background:#eceaf8;color:#17152e}
+.light .summary-grid .mini-card b{color:#a50f15}
+@media(max-width:650px){#live-map{height:300px}.route-form{align-items:stretch}.route-form label{width:100%}.route-form select,.route-form input{width:100%;box-sizing:border-box}}

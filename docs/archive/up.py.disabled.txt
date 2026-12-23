@@ -1,0 +1,142 @@
+def sub(f,a,b):
+    s=open(f,encoding='utf-8').read(); assert a in s,(f,a); open(f,'w',encoding='utf-8').write(s.replace(a,b,1))
+f='app.py'
+sub(f,'auto = False','''auto = False
+# name:lon,lat (approximate); covers every district plus major bus towns
+for row in """Thane:72.98,19.21 Palghar:72.77,19.7 Alibag:72.87,18.64 Panvel:73.11,18.99 Sangli:74.57,16.85 Nandurbar:74.24,21.37
+Jalna:75.88,19.84 Dharashiv:76.04,18.18 Parbhani:76.77,19.27 Hingoli:77.15,19.72 Washim:77.13,20.11 Buldhana:76.18,20.53 Akola:77.0,20.71
+Wardha:78.6,20.74 Bhandara:79.65,21.17 Gondia:80.2,21.46 Gadchiroli:80.0,20.18 Baramati:74.58,18.15 Pandharpur:75.33,17.68 Shirdi:74.48,19.77
+Malegaon:74.53,20.55 Karad:74.18,17.29 Chiplun:73.51,17.53 Bhusawal:75.79,21.05 Udgir:77.11,18.39 Ambajogai:76.39,18.73""".split():
+    n, p = row.split(":"); CITY[n] = tuple(map(float, p.split(",")))
+MR = dict(zip(CITY, """मुंबई पुणे सातारा कोल्हापूर सोलापूर नाशिक संभाजीनगर लातूर नांदेड अमरावती नागपूर जळगाव रत्नागिरी धुळे अहिल्यानगर बीड यवतमाळ चंद्रपूर कुडाळ
+ठाणे पालघर अलिबाग पनवेल सांगली नंदुरबार जालना धाराशिव परभणी हिंगोली वाशिम बुलढाणा अकोला वर्धा भंडारा गोंदिया गडचिरोली बारामती पंढरपूर शिर्डी मालेगाव कराड चिपळूण भुसावळ उदगीर अंबाजोगाई""".split()))
+
+def km(a, b):
+    (x1,y1), (x2,y2) = CITY[a], CITY[b]
+    return round(math.hypot((x1-x2)*105, (y1-y2)*111)*1.25)
+
+for pair in """Mumbai-Thane Thane-Palghar Mumbai-Panvel Panvel-Alibag Panvel-Pune Kolhapur-Sangli Dhule-Nandurbar Sambhajinagar-Jalna Jalna-Parbhani
+Parbhani-Nanded Parbhani-Hingoli Hingoli-Washim Washim-Akola Akola-Buldhana Akola-Amravati Solapur-Dharashiv Dharashiv-Beed Nagpur-Wardha
+Nagpur-Bhandara Bhandara-Gondia Chandrapur-Gadchiroli Pune-Baramati Solapur-Pandharpur Sangli-Pandharpur Nashik-Shirdi Shirdi-Ahilyanagar
+Nashik-Malegaon Satara-Karad Karad-Sangli Ratnagiri-Chiplun Chiplun-Satara Jalgaon-Bhusawal Latur-Udgir Latur-Ambajogai Ambajogai-Beed""".split():
+    a, b = pair.split("-")
+    ROUTES.append((a, b, max(30, round(km(a,b)/45*60)))); STOPS.append([])
+
+db = sqlite3.connect("bussaathi.db", check_same_thread=False)
+db.execute("create table if not exists bookings(at text default current_timestamp, bus text, route text, seats text, gender text)")
+db.commit()''')
+sub(f,'import random, time\n','import heapq, math, random, sqlite3, time\n')
+sub(f,'rng.integers(120,320,3000)','rng.integers(30,420,3000)')
+sub(f,'for n in seats: taken[str(n)] = g\n','''for n in seats: taken[str(n)] = g
+    db.execute("insert into bookings(bus,route,seats,gender) values(?,?,?,?)",
+        (buses[i]["no"], f"{buses[i]['from']} to {buses[i]['to']}", ",".join(map(str,seats)), g))
+    db.commit()
+''')
+sub(f,'@app.get("/")','''@app.get("/api/search")
+def search():
+    a, z = request.args.get("from"), request.args.get("to")
+    if a not in CITY or z not in CITY or a == z: return jsonify(error="Choose two different cities"), 400
+    queue, seen = [(0, a, [a])], set()
+    while queue:
+        dist, c, path = heapq.heappop(queue)
+        if c == z: break
+        if c in seen: continue
+        seen.add(c)
+        for x, y, _ in ROUTES:
+            for here, nxt in ((x,y),(y,x)):
+                if here == c and nxt not in seen: heapq.heappush(queue, (dist+km(c,nxt), nxt, path+[nxt]))
+    live = {(b["from"],b["to"]): b for b in run()}
+    legs = [{"from":p, "to":q, "km":km(p,q), "bus":live.get((p,q))} for p,q in zip(path, path[1:])]
+    return jsonify(path=path, km=dist, mins=round(dist/45*60), legs=legs)
+
+@app.get("/")''')
+sub(f,'jsonify(cities=CITY,','jsonify(cities=CITY, mr=MR, booked=db.execute("select count(*) from bookings").fetchone()[0],')
+
+f='static/ride.js'
+s=open(f,encoding='utf-8').read(); s=s[s.index('let cur'):].replace('MR[b.from]','data.mr[b.from]').replace('MR[b.to]','data.mr[b.to]'); open(f,'w',encoding='utf-8').write(s)
+
+f='templates/index.html'
+sub(f,'<div id="stats"></div>','<div id="stats"></div><nav><button id="lang">मराठी</button><button id="theme">Light / dark</button></nav>')
+sub(f,'<main>','''<main><div id="kpi"></div><section class="panel"><h2 data-mr="प्रवास शोधा">Find your journey</h2>
+<select id="from" aria-label="From"></select> <select id="to" aria-label="To"></select> <button id="find" data-mr="शोधा">Search</button><div id="result" role="status"></div></section>''')
+s=open(f,encoding='utf-8').read(); a=s.index('<svg id="map"'); z=s.index('</svg>',a)+6
+s=s[:a]+'<div id="map" aria-label="Map of simulated buses"></div>'+s[z:]
+s=s.replace('<section class="list" id="list">','<section class="panel"><h2 data-mr="सर्वाधिक उशीर">Longest delays now</h2><div id="chart"></div></section><input id="filter" placeholder="Filter buses by city or number" aria-label="Filter buses"><section class="list" id="list">')
+s=s.replace('<h2>Choose your seat</h2>','<h2 data-mr="आसन निवडा">Choose your seat</h2>').replace('>Book seats<',' data-mr="आसन आरक्षित करा">Book seats<')
+s=s.replace('<link rel="stylesheet"','<link rel="stylesheet" href="/static/leaflet.css"><link rel="stylesheet"').replace('<script src="/static/ride.js">','<script src="/static/leaflet.js"></script><script src="/static/ride.js">')
+open(f,'w',encoding='utf-8').write(s)
+
+open('static/app.js','w',encoding='utf-8').write('''const $ = id => document.getElementById(id);
+let selected = 0, data, map, agentKey, marathi = false;
+const marks = {}, name = c => marathi ? data.mr[c] : c, ll = c => [data.cities[c][1], data.cities[c][0]];
+function setup() {
+  map = L.map("map").setView([19.3, 76.3], 6);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+  data.routes.forEach(([a,b]) => L.polyline([ll(a), ll(b)], {className:"road"}).addTo(map));
+  for (const c in data.cities) L.circleMarker(ll(c), {radius:4}).bindTooltip(`${c} (${data.mr[c]})`).addTo(map);
+  map.on("zoomstart", () => $("map").classList.add("zooming")).on("zoomend", () => $("map").classList.remove("zooming"));
+  fillCities();
+}
+function fillCities() {
+  for (const [id, def] of [["from","Mumbai"],["to","Nagpur"]]) {
+    const v = $(id).value || def;
+    $(id).innerHTML = Object.keys(data.cities).sort().map(c => `<option value="${c}">${name(c)}</option>`).join("");
+    $(id).value = v;
+  }
+}
+function render() {
+  if (!map) setup();
+  for (const b of data.buses) {
+    const a = ll(b.from), z = ll(b.to), pos = [a[0]+(z[0]-a[0])*b.p, a[1]+(z[1]-a[1])*b.p];
+    const m = marks[b.id] ||= L.marker(pos).addTo(map).on("click", () => pick(b.id));
+    const cls = `pin ${b.late < 25 ? "ok" : b.late < 45 ? "mid" : "bad"} ${b.id === selected ? "on" : ""}`;
+    if (m.cls !== cls) { m.cls = cls; m.setIcon(L.divIcon({className:cls, html:"🚌", iconSize:[26,26]})); }
+    m.setLatLng(pos);
+  }
+  const late = data.buses.filter(b => b.late >= 25).length;
+  $("stats").textContent = `${Object.keys(data.cities).length} towns, ${data.routes.length} routes`;
+  $("kpi").innerHTML = [["Buses running",data.buses.length],["Late",late],["Breakdowns",data.buses.filter(b => b.broke).length],["Spares",data.spares],["Bookings saved",data.booked]].map(([k,v]) => `<div class="card"><b>${v}</b>${k}</div>`).join("");
+  $("chart").innerHTML = [...data.buses].sort((a,b) => b.late-a.late).slice(0,8).map(b => `<div class="row"><span>${name(b.from)} - ${name(b.to)}</span><i style="width:${Math.min(b.late,100)/2}%"></i>${b.late} min</div>`).join("");
+  const q = $("filter").value.trim().toLowerCase();
+  $("list").innerHTML = data.buses.filter(b => [b.from,b.to,b.no,data.mr[b.from],data.mr[b.to]].join(" ").toLowerCase().includes(q)).map(b => `<button class="card" onclick="pick(${b.id})"><b>${name(b.from)} - ${name(b.to)}</b><br>${b.no}, ${b.late} min late<div class="bar"><i style="width:${b.p*100}%"></i></div></button>`).join("") || "No matching bus.";
+  const s = data.buses.find(b => b.id === selected);
+  if (s) $("detail").innerHTML = `<b>${s.no}: ${name(s.from)} - ${name(s.to)}</b><br>${Math.round(s.p*100)}% covered, ${s.late} min late, arrives in ${s.eta} min<br><button onclick="send('event/${s.id}/rain')">Heavy rain</button><button onclick="send('event/${s.id}/jam')">Traffic jam</button><button onclick="send('event/${s.id}/breakdown')">Breakdown</button>`;
+  ride(s);
+  const plans = data.buses.filter(b => b.plan).sort((a,b) => b.late-a.late).slice(0,3), key = JSON.stringify(plans.map(b => [b.id,b.plan]));
+  if (key !== agentKey) { agentKey = key; $("agent").innerHTML = plans.map(b => `<div class="card"><b>${b.no}, ${b.late} min late</b><ol><li>Saw: ${b.broke ? "breakdown" : b.rain ? "heavy rain" : b.traffic > 2 ? "traffic jam" : "a running delay"}</li><li>Plan: ${b.plan[1]}</li></ol><button onclick="send('approve/${b.id}')">Approve</button></div>`).join("") || "All quiet. The agent is watching."; }
+  $("auto").textContent = data.auto ? "Autopilot on: tap to stop" : "Turn autopilot on";
+  $("log").innerHTML = data.log.map(t => `<li>${t}</li>`).join("");
+}
+function pick(i) { selected = i; render(); document.querySelector(".ride").scrollIntoView({behavior:"smooth"}); }
+async function load() {
+  try { data = await (await fetch("/api/state")).json(); render(); }
+  catch (e) { console.error(e); $("stats").textContent = "Connection lost. Is app.py running?"; }
+}
+async function send(path) { await fetch("/api/"+path, {method:"POST"}); load(); }
+$("auto").onclick = () => send("auto");
+$("filter").oninput = render;
+$("theme").onclick = () => document.body.classList.toggle("light");
+$("lang").onclick = () => {
+  marathi = !marathi; $("lang").textContent = marathi ? "English" : "मराठी";
+  document.querySelectorAll("[data-mr]").forEach(e => { e.dataset.en ||= e.textContent; e.textContent = marathi ? e.dataset.mr : e.dataset.en; });
+  fillCities(); $("result").textContent = ""; render();
+};
+$("find").onclick = async () => {
+  try {
+    const r = await fetch(`/api/search?from=${$("from").value}&to=${$("to").value}`), j = await r.json();
+    if (!r.ok) { $("result").textContent = j.error; return; }
+    $("result").innerHTML = `<p><b>${j.path.map(name).join(" → ")}</b><br>About ${j.km} km, ${Math.floor(j.mins/60)} h ${j.mins%60} min of driving (estimate)</p><ol>` +
+      j.legs.map(l => `<li>${name(l.from)} - ${name(l.to)}, ${l.km} km: ${l.bus ? `<button onclick="pick(${l.bus.id})">${l.bus.no}, ${l.bus.late} min late</button>` : "no demo bus in this direction"}</li>`).join("") + "</ol>";
+  } catch (e) { $("result").textContent = "Search failed. Check the connection and try again."; }
+};
+async function loop() { await load(); setTimeout(loop, 1000); }
+loop();
+''')
+open('static/style.css','a',encoding='utf-8').write('''
+.panel{grid-column:1/-1;background:#1e1a47;border-radius:14px;padding:12px}#kpi{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#kpi b{display:block;font-size:28px;color:#ffd166}
+select,input{font:inherit;padding:7px;border-radius:8px;max-width:100%}#filter{grid-column:1/-1}
+#map{height:600px;border-radius:12px;background:#dce8d5;color:#111;isolation:isolate}.leaflet-marker-icon{transition:transform 1s linear}.zooming .leaflet-marker-icon{transition:none}
+.pin{border-radius:50%;text-align:center;line-height:22px;border:2px solid #fff}.pin.on{outline:4px solid #ffd166}path.road{stroke:#6d64b8;stroke-width:3}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0}.row span{width:40%}.row i{height:12px;background:#f77f00;border-radius:6px;transition:width 1s}
+body.light{background:#f4f6fb;color:#16132f}.light .panel,.light .ride,.light .map,.light aside,.light .card{background:#fff;color:#16132f;box-shadow:0 2px 10px #0002}.light #kpi b,.light #line .past{color:#c4161c}
+''')

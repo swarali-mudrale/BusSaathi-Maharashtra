@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#120f2e"><link rel="manifest" href="/static/manifest.webmanifest">
+<title>BusSaathi Maharashtra</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>BusSaathi <span lang="mr">महाराष्ट्र</span></h1><div id="stats"></div></header>
+<nav><a href="#room" data-t="Control room|नियंत्रण कक्ष"></a><a href="#find" data-t="Find my bus|माझी बस शोधा"></a><a href="#fleet" data-t="Fleet|बस ताफा"></a><a href="#charts" data-t="Analytics|विश्लेषण"></a><a href="#passenger">Passenger</a><a href="#depot">Depot</a><a href="#notifications">Notifications</a><a href="#assistant">Saathi AI</a><a href="#manage">Manage routes</a>
+<button id="lang">मराठी</button><button id="theme">Light / dark</button>
+<span id="login"><select id="role" aria-label="Role"><option>admin</option><option>driver</option><option>depot</option><option>passenger</option></select><input id="pw" type="password" placeholder="Staff password" aria-label="Staff password"><button id="in">Sign in</button></span><button id="out" hidden></button></nav>
+<div id="toast" role="status"></div>
+<section class="page" id="find"><h2 data-t="Find my bus|माझी बस शोधा"></h2><select id="from" aria-label="From"></select> <select id="to" aria-label="To"></select> <button id="fav" data-t="Save route|मार्ग जतन करा"></button><button id="route-search">Find route options</button><div id="favs"></div><div id="results"></div><div id="route-search-result" class="mini-card" role="status"></div></section>
+<section class="page" id="fleet"><h2 data-t="Fleet|बस ताफा"></h2><p id="counts"></p><div class="scroll"><table id="table"></table></div></section>
+<section class="page" id="charts"><h2>Delay by route now (minutes)</h2><div id="delays"></div><h2>Seats filled now</h2><div id="load"></div><h2>Fleet analytics</h2><canvas id="delay-chart" height="110" aria-label="Bus delay chart"></canvas><div id="analytics-summary"></div></section>
+<main><section class="ride">
+<h2 id="trip"></h2>
+<div id="scene"><div class="sun"></div><div class="hills"></div><div class="trees"></div><div class="road2"></div><div class="rain"></div>
+<svg class="st" viewBox="0 0 440 180" aria-label="Animated red ST bus">
+<g class="body"><path d="M12 30Q14 14 34 14H392Q420 16 428 55L432 140H12Z" fill="#c4161c"/>
+<path d="M16 16H396" stroke="#eee" stroke-width="7"/><path d="M12 98H430v14H12z" fill="#ffd23f"/>
+<g fill="#bfe6ff" stroke="#eee" stroke-width="3"><path d="M24 50h38v40H24zM68 50h38v40H68zM112 50h38v40h-38zM156 50h38v40h-38zM200 50h38v40h-38zM244 50h38v40h-38zM288 50h38v40h-38zM380 48h38l8 46h-46z"/></g>
+<rect x="110" y="21" width="220" height="24" rx="3" fill="#111"/><text id="board" x="220" y="38" text-anchor="middle"></text>
+<text x="160" y="130" class="side">महाराष्ट्र राज्य परिवहन</text>
+<rect x="334" y="48" width="38" height="92" fill="#333"/><rect class="door" x="334" y="48" width="38" height="92" fill="#a50f15" stroke="#eee"/>
+<circle cx="428" cy="124" r="5" fill="#fff6a8"/></g>
+<g class="wh"><circle cx="82" cy="142" r="24"/><path d="M82 126v32M66 142h32"/></g><g class="wh"><circle cx="300" cy="142" r="24"/><path d="M300 126v32M284 142h32"/></g>
+<g class="smoke"><circle cx="16" cy="125" r="9"/><circle cx="8" cy="115" r="12"/></g></svg>
+<b id="status"></b></div>
+<div id="line"></div>
+<h2>Choose your seat</h2><div class="scroll"><div id="seats"></div></div>
+<p><span class="key M"></span>Man <span class="key F"></span>Woman <span class="key"></span>Free <span class="key sel"></span>Your pick</p>
+<label>Passenger <select id="gender"><option value="F">Woman</option><option value="M">Man</option></select></label>
+<button id="book">Book seats</button> <span id="msg" role="status"></span></section><section class="map"><h2>Animated network map</h2><svg id="map" viewBox="0 0 940 660" aria-label="Schematic map of simulated moving buses"></svg><h2>OpenStreetMap view</h2><div id="live-map" role="img" aria-label="OpenStreetMap overview"></div><p>Markers use simulated demo coordinates. They are not live GPS locations.</p></section>
+<aside><div id="detail">Tap a bus on the map or in the list.</div><h2>Saathi agent</h2><button id="auto"></button><div id="agent"></div>
+<h2>Activity</h2><ul id="log"></ul></aside>
+<section class="list" id="list"></section></main><section class="page" id="passenger"><h2>Passenger services</h2><p>Search buses from the Find my bus tab. Confirmed demo bookings are stored in the local database.</p><div id="booking-history" aria-live="polite">Loading booking history…</div></section>
+<section class="page" id="depot"><h2>Depot manager overview</h2><p>Sign in with the depot role to view this summary.</p><div id="depot-summary">Depot summary requires depot or admin login.</div></section>
+<section class="page" id="notifications"><h2>Notifications and activity</h2><p>Current messages are activity-log entries. SMS and push delivery are not connected.</p><div id="notification-list"></div></section>
+<section class="page" id="assistant"><h2>Saathi assistant</h2><p>This local assistant summarizes demo fleet data. External AI is not connected until an API key and provider integration are configured.</p><label for="assistant-question">Ask about bus delays, breakdowns or routes</label><input id="assistant-question" maxlength="500" placeholder="Which buses are delayed?"><button id="ask-assistant">Ask Saathi</button><div id="assistant-answer" role="status"></div></section>
+<section class="page" id="manage"><h2>Admin route management</h2><p>Sign in with the admin role to add a demo route. New route links are saved in SQLite.</p><div class="route-form"><label>From <select id="route-from"></select></label><label>To <select id="route-to"></select></label><label>Duration in minutes <input id="route-minutes" type="number" min="10" max="1200" value="120"></label><button id="add-route">Add route</button></div><div id="route-admin-status" role="status"></div></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="/static/ride.js"></script><script src="/static/more.js"></script><script src="/static/app.js"></script><script src="/static/modern.js"></script></body></html>

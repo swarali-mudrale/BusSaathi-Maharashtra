@@ -1,0 +1,10 @@
+{
+  "name": "BusSaathi Maharashtra",
+  "short_name": "BusSaathi",
+  "description": "Maharashtra bus operations demo and passenger information app.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120f2e",
+  "theme_color": "#120f2e",
+  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
