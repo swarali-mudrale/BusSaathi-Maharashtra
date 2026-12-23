@@ -1,58 +1,165 @@
-# BusSaathi Maharashtra
+# 🚌 BusSaathi Maharashtra
 
-A local-first Maharashtra bus operations and passenger-information demo. The existing Flask application remains the default runnable version. A separate React + TypeScript starter is included in `frontend/` for gradual frontend modernization.
+### Smart AI-Enhanced Public Transportation Management System
 
-> **Important:** Bus positions, routes, delays, depot spares and the machine-learning training samples are demo/simulated data. This project is not connected to MSRTC and is not an official MSRTC product. The map uses approximate town coordinates. It does not provide live GPS, road-routing ETAs, real ticket issuance or real payments.
+**BusSaathi Maharashtra** is a smart public transportation project designed to improve bus monitoring, route management, passenger services and transportation operations across Maharashtra.
 
-## 1. Run the existing Flask application
+The project combines Python, Flask, Machine Learning, web development and interactive dashboards to demonstrate an intelligent bus management platform.
 
-Requires Python 3.10 or newer (Python 3.11/3.12 is a good choice for broad scientific-package compatibility).
+---
 
-### Windows
+## 🌟 Key Features
 
-```powershell
-cd BusSaathi
-py -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-python app.py
+- Interactive transportation dashboard
+- Maharashtra city and route information
+- Bus tracking demonstration
+- Bus delay prediction using Machine Learning
+- Random Forest prediction model
+- Passenger seat selection and booking demonstration
+- Admin and driver interfaces
+- Route search and management
+- Fleet and delay analytics
+- Saathi rule-based assistant
+- Marathi and English language support
+- Dark and light themes
+- Responsive user interface
+- Animated bus illustrations
+- Progressive Web App support
+
+---
+
+## 🛠️ Technologies Used
+
+### Frontend Development
+- HTML5
+- CSS3
+- JavaScript
+- SVG
+- LocalStorage
+
+### Backend Development
+- Python
+- Flask
+- SQLite
+
+### Artificial Intelligence and Machine Learning
+- NumPy
+- Scikit-learn
+- Random Forest Algorithm
+
+### Modern Frontend Starter
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- Animation library integrations
+
+### Additional Technologies
+- Git and GitHub
+- Progressive Web App (PWA)
+- Service Workers
+- OpenStreetMap and Leaflet integration support
+
+---
+
+## 📂 Project Structure
+
+```text
+BusSaathi-Maharashtra/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── .env.example
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   ├── app.js
+│   ├── modern.js
+│   ├── ride.js
+│   ├── more.js
+│   ├── icon.svg
+│   ├── manifest.webmanifest
+│   └── sw.js
+│
+├── frontend/
+│   ├── package.json
+│   ├── index.html
+│   └── src/
+│
+├── integrations/
+│   └── README.md
+│
+├── docs/
+│   ├── ROADMAP.md
+│   ├── TECHNOLOGY_STATUS.md
+│   └── IMPLEMENTATION_NOTES.md
+│
+└── tests/
+    └── test_app.py
 ```
 
-### macOS / Linux
+---
+
+## ⚙️ Installation and Setup
+
+### Step 1: Clone the repository
 
 ```bash
-cd BusSaathi
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
+git clone https://github.com/swarali-mudrale/BusSaathi-Maharashtra.git
+```
+
+### Step 2: Open the project folder
+
+```bash
+cd BusSaathi-Maharashtra
+```
+
+### Step 3: Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4: Activate the virtual environment
+
+For Windows PowerShell:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### Step 5: Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Step 6: Run the Flask application
+
+```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`.
+### Step 7: Open the application
 
-The Flask application prints demo passwords for `admin`, `driver`, `depot`, and `passenger` when the corresponding environment variables are not configured. Set the passwords in your environment before starting the app. For local development, you can also export the variables directly in the terminal. Do not publish generated demo passwords or use this configuration for a public production deployment.
+Visit the following address in your browser:
 
-## 2. New features added
+```text
+http://127.0.0.1:5000
+```
 
-- Fixed the missing `math` import used by route-distance calculations.
-- Uses one application-relative SQLite database path instead of a separate working-directory database.
-- Saves booking references and booking-seat records in SQLite. Seat availability is still tied to an in-memory simulated trip; completed/restarted demo trips are not a production ticket inventory.
-- Added route search across the demo town network. Distances are approximate coordinate-based estimates, not road distances.
-- Added `depot` and `passenger` demo roles alongside `admin` and `driver`.
-- Added depot summary, booking-history, notifications/activity, analytics and health APIs.
-- Added local rule-based Saathi assistant summaries. This is not an LLM integration.
-- Added administrator route creation with SQLite persistence.
-- Added an optional Leaflet + OpenStreetMap overview and Chart.js delay chart. The original animated schematic map remains available.
-- Added a basic PWA manifest and service-worker shell cache.
-- Added a separate React + TypeScript modernization starter in `frontend/`.
+---
 
-## 3. React modernization starter (optional)
+## ⚛️ React Frontend Starter
 
-This does not replace the Flask UI. It is a separate frontend starter that uses React, TypeScript, Vite, Tailwind CSS, Motion, GSAP, Leaflet, Recharts, Lucide and TanStack Query. It proxies `/api` requests to the Flask server during development.
+The project also includes a separate React and TypeScript frontend starter.
 
-Start Flask in one terminal, then in a second terminal:
+To run it:
 
 ```bash
 cd frontend
@@ -60,37 +167,22 @@ npm install
 npm run dev
 ```
 
-Open the Vite address shown in the terminal (normally `http://localhost:5173`). To create a frontend build:
+Open the local development URL displayed in the terminal.
 
-```bash
-npm run build
-```
+**Note:** The React frontend is a separate starter and is not yet fully integrated with the existing Flask application.
 
-The starter also lists optional packages for Lottie, Rive, Three.js and React Three Fiber. Those packages are included as extension points; no 3D scene or Lottie/Rive animation has been implemented yet.
+---
 
-## 4. API overview
+## 🤖 Machine Learning
 
-| Endpoint | Purpose | Access |
-|---|---|---|
-| `GET /api/health` | Basic health check | Public |
-| `GET /api/state` | Demo buses, cities, routes and activity | Public |
-| `GET /api/search?from=Mumbai&to=Pune` | Approximate town-to-town route search | Public |
-| `GET /api/bookings` | Recent demo booking ledger | Public demo endpoint |
-| `POST /api/book/<bus_id>` | Reserve seats for the current simulated trip | Public demo endpoint |
-| `GET /api/notifications` | Recent system activity messages | Public demo endpoint |
-| `GET /api/analytics` | Fleet and booking summary | Public |
-| `GET /api/depot/summary` | Depot information | Admin/depot role |
-| `POST /api/assistant` | Rule-based fleet question answering | Public demo endpoint |
-| `GET/POST /api/admin/routes` | View/add demo routes | Admin role |
-| `POST /api/login` | Staff/passenger demo login | Public |
-| `POST /api/logout` | End current session | Public |
+BusSaathi includes a Random Forest-based bus delay prediction demonstration using Scikit-learn.
 
-## 5. Database
+The objective is to demonstrate how machine learning can support transportation planning and delay analysis.
 
-SQLite database file: `bussaathi.db` in this project folder. Back it up before deleting or replacing it. The database stores activity, booking records, booking-seat claims and administrator-created routes.
+The current prediction system uses demonstration data and should not be considered a verified real-world arrival prediction service.
 
-## 6. Current limitations and required external setup
+---
 
-See `docs/TECHNOLOGY_STATUS.md`, `docs/ROADMAP.md` and `integrations/README.md`. In particular, real GPS tracking, MSRTC data, road-routing traffic, AI provider APIs, payment gateways, SMS/email delivery, push notifications, production authentication, cloud deployment and monitoring require provider accounts, credentials, configuration and further testing.
+## 🗺️ Bus Tracking
 
-This is an educational/demo project, not a production transport or payment system. Do not use it to make actual travel, safety, dispatch or payment decisions.
+The application
